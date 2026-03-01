@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💖 一周年 · 心动瞬间 💖 王潇霖 & 谢已绫</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            /* 背景用第一张照片 */
+            background: url('https://i.mituw.com/imgs/2026/03/01/55c8163d44701bc6.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 16px;
+        }
+
+        /* 半透明粉色遮罩，让背景更柔和 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 220, 230, 0.3);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 24px;
+            animation: float 8s infinite ease-in-out;
+            filter: drop-shadow(0 4px 6px rgba(255, 120, 160, 0.3));
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.6); opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        .anniversary-card {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 64px 64px 48px 48px;
+            box-shadow: 0 30px 50px rgba(210, 70, 110, 0.3), 0 0 0 2px rgba(255, 220, 230, 0.7) inset;
+            padding: 32px 24px 48px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .heart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 10px auto 20px auto;
+            cursor: pointer;
+            filter: drop-shadow(0 10px 18px #ff8095);
+        }
+
+        .main-heart {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 60% 50%, #ff3b6f, #c50b4a);
+            transform: rotate(45deg);
+            position: relative;
+            border-radius: 30% 30% 10% 10%;
+            animation: heartbeat 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+            box-shadow: 0 0 30px #ff99aa, 0 0 60px #ff4d6d;
+            margin: 0 auto;
+        }
+
+        .main-heart::before,
+        .main-heart::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 60% 50%, #ff5c7c, #b00742);
+            border-radius: 50%;
+        }
+
+        .main-heart::before {
+            left: -50%;
+            top: 0;
+        }
+
+        .main-heart::after {
+            top: -50%;
+            left: 0;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: rotate(45deg) scale(1); }
+            14% { transform: rotate(45deg) scale(1.1); }
+            28% { transform: rotate(45deg) scale(1); }
+            42% { transform: rotate(45deg) scale(1.15); }
+            70% { transform: rotate(45deg) scale(1); }
+            100% { transform: rotate(45deg) scale(1); }
+        }
+
+        .heart-glow {
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            width: 30%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            filter: blur(8px);
+            z-index: 5;
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            top: -20px;
+            left: -20px;
+            pointer-events: none;
+        }
+
+        .sparkles i {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff9c9;
+            box-shadow: 0 0 20px #ffd966;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.4); }
+        }
+
+        .message {
+            margin: 30px 0 18px 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #a1224b;
+            text-shadow: 0 4px 12px #ffc0cb, 2px 2px 0 #ffe4ec;
+            line-height: 1.3;
+            letter-spacing: 1px;
+        }
+
+        .message span {
+            display: inline-block;
+            background: rgba(255, 240, 245, 0.7);
+            padding: 0 18px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 10px rgba(255, 105, 135, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .sub-message {
+            font-size: 1.6rem;
+            color: #8f2b4f;
+            margin: 10px 0 18px 0;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 12px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            backdrop-filter: blur(6px);
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(255, 200, 220, 0.7);
+            border: 1px solid #ffb6c190;
+        }
+
+        .date-badge {
+            font-family: 'Arial', sans-serif;
+            background: #ff4d6d;
+            color: white;
+            border-radius: 60px;
+            padding: 12px 24px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 16px 0 12px;
+            box-shadow: 0 10px 0 #961b3a, 0 8px 25px #ffa5b9;
+            letter-spacing: 2px;
+            border: 2px solid #fff1f3;
+        }
+
+        .dedication {
+            font-size: 1.7rem;
+            color: #3f1725;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 22px 16px;
+            border-radius: 48px;
+            backdrop-filter: blur(4px);
+            margin: 24px 0 16px;
+            line-height: 1.6;
+            border: 2px dashed #ff99b4;
+            box-shadow: inset 0 0 30px #ffc1d0;
+            font-weight: 600;
+        }
+
+        .dedication p {
+            margin: 8px 0;
+        }
+
+        .dedication .sign {
+            font-size: 2.2rem;
+            margin-top: 16px;
+            color: #b81b4b;
+        }
+
+        .surprise-btn {
+            border: none;
+            background: #ff2e5b;
+            color: white;
+            font-size: 1.4rem;
+            font-family: inherit;
+            padding: 16px 28px;
+            border-radius: 48px;
+            font-weight: bold;
+            box-shadow: 0 7px 0 #951f3a, 0 10px 30px #f25f7c;
+            transition: 0.07s linear;
+            margin-top: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(2px);
+            border: 1px solid #ffb6c1;
+        }
+
+        .surprise-btn:active {
+            transform: translateY(7px);
+            box-shadow: 0 3px 0 #951f3a, 0 8px 20px #ff8095;
+        }
+
+        /* 幻灯片样式 */
+        .slideshow-title {
+            font-size: 2rem;
+            color: #9f2b4f;
+            margin: 40px 0 20px;
+            text-shadow: 0 2px 8px #ffb6c1;
+            background: rgba(255, 240, 245, 0.6);
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto 30px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(200, 70, 110, 0.5);
+            border: 4px solid white;
+            aspect-ratio: 1 / 1;
+            background: #ffe2eb;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #b84c6c;
+            background-color: #ffe2eb;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide span {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 25px;
+            border-radius: 60px;
+            backdrop-filter: blur(6px);
+            font-size: 2rem;
+            border: 2px solid white;
+            box-shadow: 0 6px 14px #ffa5b9;
+        }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.7);
+            color: #ff4d6d;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 12px rgba(255, 80, 120, 0.5);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            border: 2px solid white;
+        }
+
+        .prev:hover, .next:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 12px;
+        }
+
+        .next {
+            right: 12px;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px #ff99bb;
+        }
+
+        .dot.active {
+            background: #ff4d6d;
+            transform: scale(1.3);
+            box-shadow: 0 0 12px #ff1a4f;
+        }
+
+        .mini-heart {
+            color: #ff1744;
+            font-size: 2.8rem;
+            filter: drop-shadow(0 4px 4px #ff98a8);
+            animation: miniBeat 1s infinite;
+            margin: 10px 0;
+        }
+
+        @keyframes miniBeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .footer-note {
+            font-size: 1.4rem;
+            color: #a53f5a;
+            margin-top: 24px;
+            opacity: 0.9;
+            font-style: italic;
+            text-shadow: 0 2px 6px #ffc0cb;
+        }
+
+        @media (max-width: 450px) {
+            .anniversary-card {
+                padding: 20px 16px 32px;
+                border-radius: 48px;
+            }
+            .heart-container {
+                width: 160px;
+                height: 160px;
+            }
+            .message {
+                font-size: 1.8rem;
+            }
+            .sub-message {
+                font-size: 1.3rem;
+            }
+            .dedication {
+                font-size: 1.4rem;
+            }
+            .prev, .next {
+                width: 40px;
+                height: 40px;
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="anniversary-card">
+        <!-- 动态爱心 -->
+        <div class="heart-container" id="heartClick">
+            <div class="main-heart">
+                <div class="heart-glow"></div>
+            </div>
+            <div class="sparkles" id="sparkles">
+                <i style="top: 20px; left: 50px;"></i>
+                <i style="top: 70px; left: 160px;"></i>
+                <i style="top: 150px; left: 30px;"></i>
+                <i style="top: 180px; left: 140px;"></i>
+                <i style="top: 110px; left: 200px;"></i>
+                <i style="top: 0px; left: 130px;"></i>
+                <i style="top: 40px; left: -10px;"></i>
+            </div>
+        </div>
+
+        <div class="message">
+            <span>💑 一周年快乐 💑</span>
+        </div>
+        <div class="sub-message">
+            <span>✨ 我的世界因你而完整 ✨</span>
+        </div>
+
+        <div class="date-badge" id="dateDisplay">
+            第365天 · 永远爱你
+        </div>
+
+        <!-- 幻灯片标题：去掉了数字27 -->
+        <div class="slideshow-title">📸 心动瞬间 📸</div>
+        <div class="slideshow-container" id="slideshowContainer">
+            <button class="prev" id="prevSlide">❮</button>
+            <button class="next" id="nextSlide">❯</button>
+        </div>
+        <div class="dots-container" id="dotsContainer"></div>
+        <div class="mini-heart">❤️</div>
+
+        <!-- 祝福语卡片 -->
+        <div class="dedication" id="dedicationText">
+            <p>从初见到如今，春风冬雪皆因你温柔。</p>
+            <p>这一年的每一天，都像第一次心动。</p>
+            <p>一周年快乐，我的王潇霖 & 谢已绫</p>
+            <div class="sign">—— 王潇霖  &  谢已绫 ——</div>
+        </div>
+
+        <button class="surprise-btn" id="changeMessageBtn">💌 再来一句情话 💌</button>
+        <div class="footer-note">👆 戳戳爱心 · 惊喜不断 👆</div>
+    </div>
+
+    <script>
+        (function() {
+            // === 名字已调换 ===
+            const yourName = "王潇霖";
+            const myName = "谢已绫";
+
+            // ========== 27张照片链接（你提供的26个唯一链接，第27位留空） ==========
+            const imageUrls = [
+                'https://i.mituw.com/imgs/2026/03/01/55c8163d44701bc6.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/58fab1849b75e831.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/000892394a6520af.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/eaafbc681c9309e0.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/daaf9bfa1519c5ca.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/92e63a38e36f3f16.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/d26deac2024f2c39.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/d332b88b3963b91a.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/7c2e84972de2e126.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/eab5c2147fa30003.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/9c81d38f11a6cc33.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/f99d247a523bb1b2.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/fefa3fb7736d53ea.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/c0ab8d9df9f55a53.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/863780ebdf549465.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/4d18f9677b7558e3.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/fe633c9bce899993.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/880f8dc45846fa62.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/ed5bfbb27fb8c3d2.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/8c3f34ebd4db2caf.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/799476a887cbc7a6.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/6c827a49175061a2.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/d951c8b406e226ed.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/02b8ce99da2bb7bc.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/59aa4b78a6ace8e9.jpg',
+                'https://i.mituw.com/imgs/2026/03/01/b013a83736d4e43b.jpg',
+                ''  // 第27张留空（如有照片可替换）
+            ];
+
+            // ----- 构建幻灯片 -----
+            const slideshowContainer = document.getElementById('slideshowContainer');
+            const dotsContainer = document.getElementById('dotsContainer');
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+
+            const slides = [];
+            for (let i = 0; i < imageUrls.length; i++) {
+                const url = imageUrls[i] && imageUrls[i].trim() !== '' ? imageUrls[i].trim() : null;
+                slides.push({
+                    url: url,
+                    index: i + 1
+                });
+            }
+
+            let currentIndex = 0;
+
+            function renderSlides() {
+                // 清空容器（保留两个按钮）
+                while (slideshowContainer.children.length > 2) {
+                    slideshowContainer.removeChild(slideshowContainer.lastChild);
+                }
+                slides.forEach((slide, idx) => {
+                    const slideDiv = document.createElement('div');
+                    slideDiv.className = `slide ${idx === currentIndex ? 'active' : ''}`;
+                    if (slide.url) {
+                        slideDiv.style.backgroundImage = `url('${slide.url}')`;
+                    } else {
+                        slideDiv.style.background = '#ffe2eb';
+                        const span = document.createElement('span');
+                        span.innerText = `❤️ ${slide.index}`;
+                        slideDiv.appendChild(span);
+                    }
+                    slideshowContainer.appendChild(slideDiv);
+                });
+
+                dotsContainer.innerHTML = '';
+                slides.forEach((_, idx) => {
+                    const dot = document.createElement('span');
+                    dot.className = `dot ${idx === currentIndex ? 'active' : ''}`;
+                    dot.addEventListener('click', () => goToSlide(idx));
+                    dotsContainer.appendChild(dot);
+                });
+            }
+
+            function goToSlide(index) {
+                if (index < 0) index = slides.length - 1;
+                if (index >= slides.length) index = 0;
+                currentIndex = index;
+                const slideElements = document.querySelectorAll('.slide');
+                slideElements.forEach((el, i) => {
+                    if (i === currentIndex) el.classList.add('active');
+                    else el.classList.remove('active');
+                });
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, i) => {
+                    if (i === currentIndex) dot.classList.add('active');
+                    else dot.classList.remove('active');
+                });
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+            nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+            renderSlides();
+
+            // ---------- 以下为原有功能 (祝福语切换、漂浮爱心等) ----------
+            const quotes = [
+                { main: "从2024到2025，从心动到古稀。", sub: "一周年，三生有幸。" },
+                { main: "你的过去我来不及参与，你的未来我奉陪到底。", sub: "365个日夜，爱只增不减。" },
+                { main: "世界万物，你是归途。", sub: "纪念日快乐，我的宝贝。" },
+                { main: "山水一程，三生有幸。", sub: "一周年快乐，往后皆是彼此。" },
+                { main: "这一年，春夏秋冬，三餐四季，感谢有你。", sub: "余生继续指教。" },
+                { main: "我想和你，从红毯到相伴到老，每年今日都浪漫。", sub: "一周年，只是开始。" },
+                { main: "你是 22 度的风，是心动的根源。", sub: "第一个周年，永远热恋。" },
+                { main: "喜欢你，像喜欢每一个有你的清晨。", sub: "合作愉快，一周年快乐！" },
+            ];
+
+            const dedicationDiv = document.getElementById('dedicationText');
+            const dateDisplay = document.getElementById('dateDisplay');
+            const subMessage = document.querySelector('.sub-message span');
+            const mainMessageSpan = document.querySelector('.message span');
+            const heartClick = document.getElementById('heartClick');
+            const changeBtn = document.getElementById('changeMessageBtn');
+
+            // 自动计算一周年日期
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = (today.getMonth() + 1).toString().padStart(2,'0');
+            const day = today.getDate().toString().padStart(2,'0');
+            dateDisplay.innerText = `❤️ ${year-1}.${month}.${day} — ${year}.${month}.${day} ❤️`;
+
+            function updateSignatures() {
+                let signDiv = document.querySelector('.sign');
+                if (signDiv) signDiv.innerText = `——  ${yourName}  &  ${myName}  ——`;
+                const pList = dedicationDiv.querySelectorAll('p');
+                if (pList.length >= 3) {
+                    pList[2].innerText = `一周年快乐，我的 ${yourName} & ${myName}`;
+                }
+            }
+            updateSignatures();
+
+            function setRandomMessage(index = null) {
+                let idx = (index === null) ? Math.floor(Math.random() * quotes.length) : index % quotes.length;
+                const selected = quotes[idx];
+                if (mainMessageSpan) mainMessageSpan.innerText = `💖 ${selected.main} 💖`;
+                if (subMessage) subMessage.innerText = `✨ ${selected.sub} ✨`;
+                const pList = dedicationDiv.querySelectorAll('p');
+                if (pList.length >= 2) {
+                    pList[0].innerText = selected.main;
+                    pList[1].innerText = selected.sub;
+                }
+                if (pList.length >= 3) {
+                    const thirdMessages = [
+                        '每天多爱你一点。', '你是最珍贵的礼物。', '一周年快乐， forever young love.',
+                        '想把所有星星送给你。', '朝朝暮暮，岁岁年年。', '我的心，永远在你那。'
+                    ];
+                    pList[2].innerText = thirdMessages[Math.floor(Math.random() * thirdMessages.length)] + 
+                                         '  ' + yourName + ' ❤️ ' + myName;
+                }
+            }
+
+            function randomizeMessage() { setRandomMessage(); }
+
+            changeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                randomizeMessage();
+                changeBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => changeBtn.style.transform = '', 150);
+            });
+
+            heartClick.addEventListener('click', function(e) {
+                e.stopPropagation();
+                randomizeMessage();
+                const heart = document.querySelector('.main-heart');
+                heart.style.filter = 'brightness(1.3) drop-shadow(0 0 25px #ffc0cb)';
+                setTimeout(() => heart.style.filter = '', 200);
+                const spark = document.createElement('div');
+                spark.style.position = 'absolute';
+                spark.style.top = '50%';
+                spark.style.left = '50%';
+                spark.style.width = '40px';
+                spark.style.height = '40px';
+                spark.style.background = 'radial-gradient(circle, #fffacd, #ffb6c1)';
+                spark.style.borderRadius = '50%';
+                spark.style.transform = 'translate(-50%, -50%)';
+                spark.style.filter = 'blur(8px)';
+                spark.style.zIndex = '20';
+                spark.style.pointerEvents = 'none';
+                spark.style.animation = 'twinkle 0.6s ease-out forwards';
+                heartClick.appendChild(spark);
+                setTimeout(() => spark.remove(), 600);
+            });
+
+            // 漂浮背景爱心
+            function createFloatingHearts() {
+                const container = document.getElementById('floatingHearts');
+                const heartSymbols = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤍', '🩷'];
+                for (let i = 0; i < 20; i++) {
+                    const span = document.createElement('span');
+                    span.style.fontSize = (Math.floor(Math.random() * 30 + 18)) + 'px';
+                    span.style.left = Math.random() * 100 + '%';
+                    span.style.animationDelay = Math.random() * 8 + 's';
+                    span.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                    span.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    container.appendChild(span);
+                }
+            }
+            createFloatingHearts();
+
+            setRandomMessage(Math.floor(Math.random() * quotes.length));
+
+            // 星星缓慢移动
+            function moveSparkles() {
+                const sparklesDiv = document.getElementById('sparkles');
+                if (!sparklesDiv) return;
+                for (let item of sparklesDiv.children) {
+                    let newX = parseFloat(item.style.left) + (Math.random() * 4 - 2);
+                    let newY = parseFloat(item.style.top) + (Math.random() * 4 - 2);
+                    if (newX < 0) newX = 10;
+                    if (newX > 220) newX = 200;
+                    if (newY < 0) newY = 10;
+                    if (newY > 220) newY = 200;
+                    item.style.left = newX + 'px';
+                    item.style.top = newY + 'px';
+                }
+            }
+            setInterval(moveSparkles, 1800);
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+</body>
+</html>
